@@ -33,3 +33,44 @@ Top 5 Largest Files:
   5.     2.7 KB  -  C:\Internship\PySentinel\.git\hooks\push-to-checkout.sample
 ============================================================
 Snapshot saved to health_log.txt
+
+
+## Week 2: Configurable Checks with Classes
+Refactored the monitor into an object-oriented, config-driven tool with persistent run history.
+
+### Features
+- **Modular OOP Architecture (`checks.py`):** Base `Check` class with `DiskSpaceCheck`, `FolderSizeCheck`, and `LargeFileCheck` subclasses returning standardized `OK`, `WARN`, or `FAIL` dictionaries.
+- **External Config (`config.json` & `config.py`):** Change thresholds (`min_free_percent`, `max_folder_mb`, `max_file_mb`) and watched folders without editing Python code.
+- **Colour-Coded CLI (`main.py`):** ANSI colour-coded terminal output for quick status scanning.
+- **Run History & Summary (`history.json`):** Automatically stores the last 50 runs and supports a `--summary` flag to view failure counts per check.
+
+### How to Run (Week 2)
+Run all configured checks:
+    python main.py
+
+### Sample Output
+PySentinel Health Check - 2026-12-14 22:42:45
+------------------------------------------------------------
+[ OK ] DiskSpace (.)             | 676.61 GB free / 952.39 GB total (71.0% free)
+[ OK ] FolderSize (.)            | 116.6 KB used (limit: 500.0 MB)
+[ OK ] LargeFile (.)             | Largest: index.bin (40.3 KB, limit: 100.0 MB)
+------------------------------------------------------------
+Results saved to history.json (max 50 runs).
+
+PySentinel Failure Summary (last 3 run(s))
+--------------------------------------------------
+  DiskSpace (.)             : 1 failure(s)
+  FolderSize (.)            : 0 failure(s)
+  LargeFile (.)             : 0 failure(s)
+--------------------------------------------------
+
+
+
+
+## Internship
+
+This project was built during the remote [Python internship](https://www.skill-me-intern.in/internships/python?utm_source=github&utm_medium=readme&utm_campaign=project_readme) at [SkillMe](https://www.skill-me-intern.in/?utm_source=github&utm_medium=readme). Each weekly milestone was reviewed and approved by the SkillMe team.
+
+[![SkillMe Python internship](https://img.shields.io/static/v1?label=SkillMe&message=Python%20internship&color=4f46e5)](https://www.skill-me-intern.in/portfolio.html?student_id=1408)
+
+Verified Proof of Work: https://www.skill-me-intern.in/portfolio.html?student_id=1408
