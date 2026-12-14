@@ -1,0 +1,9 @@
+{
+    "disk_path": ".",
+    "min_free_percent": 15.0,
+    "max_folder_mb": 500.0,
+    "max_file_mb": 100.0,
+    "folders_to_watch": [
+      "."
+    ]
+  }
