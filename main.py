@@ -1,10 +1,15 @@
+import json
 import os
+import sys
 from datetime import datetime
 from checks import DiskSpaceCheck, FolderSizeCheck, LargeFileCheck
 from config import load_config
 
 # Enable ANSI colour codes in Windows terminals
 os.system("")
+
+HISTORY_FILE = "history.json"
+MAX_HISTORY_RUNS = 50
 
 COLORS = {
     "OK": "\033[92m",      # Green
@@ -40,8 +45,56 @@ def build_checks(cfg):
     return checks
 
 
+def load_history():
+    """Load saved run history from history.json."""
+    if not os.path.exists(HISTORY_FILE):
+        return []
+    try:
+        with open(HISTORY_FILE, "r", encoding="utf-8") as file:
+            data = json.load(file)
+            return data if isinstance(data, list) else []
+    except (json.JSONDecodeError, OSError):
+        return []
+
+
+def save_history(timestamp, results):
+    """Append the current run to history.json and keep only the last 50 runs."""
+    history = load_history()
+    history.append({
+        "timestamp": timestamp,
+        "results": results,
+    })
+    history = history[-MAX_HISTORY_RUNS:]
+
+    with open(HISTORY_FILE, "w", encoding="utf-8") as file:
+        json.dump(history, file, indent=2)
+
+
+def print_summary():
+    """Read history.json and print how many times each check failed."""
+    history = load_history()
+    if not history:
+        print("\nNo history found yet. Run 'python main.py' first.")
+        return
+
+    fail_counts = {}
+    for run in history:
+        for item in run.get("results", []):
+            name = item["name"]
+            if name not in fail_counts:
+                fail_counts[name] = 0
+            if item["status"] == "FAIL":
+                fail_counts[name] += 1
+
+    print(f"\nPySentinel Failure Summary (last {len(history)} run(s))")
+    print("-" * 50)
+    for name, count in fail_counts.items():
+        print(f"  {name:<25} : {count} failure(s)")
+    print("-" * 50)
+
+
 def run_all_checks(cfg):
-    """Run every configured check, print colour-coded output, and return results."""
+    """Run every configured check, print colour-coded output, and save to history."""
     checks = build_checks(cfg)
     results = []
 
@@ -59,10 +112,16 @@ def run_all_checks(cfg):
         print(f"{color}[{status:^4}]{reset} {result['name']:<25} | {result['detail']}")
 
     print("-" * 60)
+    save_history(timestamp, results)
+    print(f"Results saved to {HISTORY_FILE} (max {MAX_HISTORY_RUNS} runs).")
     return results
 
 
 def main():
+    if "--summary" in sys.argv:
+        print_summary()
+        return
+
     cfg = load_config()
     run_all_checks(cfg)
 
