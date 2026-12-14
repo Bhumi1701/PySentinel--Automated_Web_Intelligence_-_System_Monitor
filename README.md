@@ -46,9 +46,11 @@ Refactored the monitor into an object-oriented, config-driven tool with persiste
 
 ### How to Run (Week 2)
 Run all configured checks:
+    ```bash
     python main.py
 
 ### Sample Output
+```text
 PySentinel Health Check - 2026-12-14 22:42:45
 ------------------------------------------------------------
 [ OK ] DiskSpace (.)             | 676.61 GB free / 952.39 GB total (71.0% free)
