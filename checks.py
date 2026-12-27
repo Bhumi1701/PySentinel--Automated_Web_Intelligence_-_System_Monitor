@@ -1,6 +1,7 @@
 import os
 import shutil
-
+import requests
+import time
 
 def human_size(num_bytes):
     """Convert raw bytes into a readable string (e.g., 5.0 MB)."""
@@ -124,3 +125,33 @@ class LargeFileCheck(Check):
         if largest_mb > self.max_file_mb * 0.8:
             return self._result("WARN", detail)
         return self._result("OK", detail)
+
+
+class WebsiteCheck(Check):
+    """Checks whether a website is reachable, returns HTTP 200, and responds within a timeout."""
+
+    def __init__(self, url, timeout=5.0, warn_ms=1500.0):
+        super().__init__(name=f"Website ({url})")
+        self.url = url
+        self.timeout = timeout
+        self.warn_ms = warn_ms
+
+    def run(self):
+        start = time.perf_counter()
+        try:
+            response = requests.get(self.url, timeout=self.timeout)
+            elapsed_ms = (time.perf_counter() - start) * 1000
+            status_code = response.status_code
+
+            if status_code >= 400:
+                return self._result("FAIL", f"HTTP {status_code} ({elapsed_ms:.0f} ms)")
+            if elapsed_ms > self.warn_ms:
+                return self._result("WARN", f"HTTP {status_code} - slow response ({elapsed_ms:.0f} ms)")
+            return self._result("OK", f"HTTP {status_code} ({elapsed_ms:.0f} ms)")
+
+        except requests.exceptions.Timeout:
+            return self._result("FAIL", f"Timed out after {self.timeout}s")
+        except requests.exceptions.ConnectionError:
+            return self._result("FAIL", "Connection error (host unreachable or DNS failed)")
+        except requests.exceptions.RequestException as err:
+            return self._result("FAIL", f"Request failed: {err}")

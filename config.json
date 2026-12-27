@@ -1,9 +1,16 @@
 {
-    "disk_path": ".",
-    "min_free_percent": 15.0,
-    "max_folder_mb": 500.0,
-    "max_file_mb": 100.0,
-    "folders_to_watch": [
-      "."
-    ]
-  }
+  "disk_path": ".",
+  "min_free_percent": 15.0,
+  "max_folder_mb": 500.0,
+  "max_file_mb": 100.0,
+  "folders_to_watch": [
+    "."
+  ],
+  "website_timeout_sec": 5.0,
+  "website_warn_ms": 1500.0,
+  "websites": [
+    "https://www.google.com",
+    "https://github.com",
+    "https://httpbin.org/status/404"
+  ]
+}  

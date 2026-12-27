@@ -2,7 +2,7 @@ import json
 import os
 import sys
 from datetime import datetime
-from checks import DiskSpaceCheck, FolderSizeCheck, LargeFileCheck
+from checks import DiskSpaceCheck, FolderSizeCheck, LargeFileCheck, WebsiteCheck
 from config import load_config
 
 # Enable ANSI colour codes in Windows terminals
@@ -41,6 +41,17 @@ def build_checks(cfg):
                 max_file_mb=cfg.get("max_file_mb", 100.0),
             )
         )
+        
+
+    for url in cfg.get("websites", []):
+        checks.append(
+            WebsiteCheck(
+                url=url,
+                timeout=cfg.get("website_timeout_sec", 5.0),
+                warn_ms=cfg.get("website_warn_ms", 1500.0),
+            )
+        )
+    
 
     return checks
 
