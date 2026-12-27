@@ -158,5 +158,40 @@
         "detail": "Largest: index.bin (40.3 KB, limit: 100.0 MB)"
       }
     ]
+  },
+  {
+    "timestamp": "2026-12-27 20:41:42",
+    "results": [
+      {
+        "name": "DiskSpace (.)",
+        "status": "OK",
+        "detail": "693.23 GB free / 952.39 GB total (72.8% free)"
+      },
+      {
+        "name": "FolderSize (.)",
+        "status": "OK",
+        "detail": "148.6 KB used (limit: 500.0 MB)"
+      },
+      {
+        "name": "LargeFile (.)",
+        "status": "OK",
+        "detail": "Largest: index.bin (40.3 KB, limit: 100.0 MB)"
+      },
+      {
+        "name": "Website (https://www.google.com)",
+        "status": "OK",
+        "detail": "HTTP 200 (1042 ms)"
+      },
+      {
+        "name": "Website (https://github.com)",
+        "status": "OK",
+        "detail": "HTTP 200 (877 ms)"
+      },
+      {
+        "name": "Website (https://httpbin.org/status/404)",
+        "status": "FAIL",
+        "detail": "HTTP 404 (1579 ms)"
+      }
+    ]
   }
 ]
